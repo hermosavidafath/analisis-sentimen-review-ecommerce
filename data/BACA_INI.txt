@@ -1,0 +1,37 @@
+============================================================
+  CARA MEMASUKKAN DATASET KAGGLE KE SENTISHOP AI
+============================================================
+
+PILIHAN 1 — Google Play Store User Reviews (PALING MUDAH)
+-----------------------------------------------------------
+1. Buka: https://www.kaggle.com/datasets/lava18/google-play-store-apps
+2. Download → klik tombol "Download" (ZIP)
+3. Extract ZIP → cari file bernama: googleplaystore_user_reviews.csv
+4. COPY file tersebut ke folder INI (c:\uassc\data\)
+5. Restart server Python (Ctrl+C lalu jalankan ulang app.py)
+6. Model otomatis retrain dengan dataset baru!
+
+   Format kolom: Translated_Review | Sentiment (Positive/Negative/Neutral)
+   Jumlah data:  ~64.000 review
+
+------------------------------------------------------------
+
+PILIHAN 2 — Dataset CSV lain (format bebas)
+-----------------------------------------------------------
+Simpan file dengan nama: dataset.csv
+Kolom yang dikenali otomatis:
+  - review / text / content / ulasan → kolom teks
+  - sentiment / label / Sentiment    → kolom label
+
+Label yang dikenali:
+  Positif: "positive", "positif", "1", "pos"
+  Negatif: "negative", "negatif", "0", "neg"
+  Score >= 4 → Positif, Score <= 2 → Negatif (jika pakai angka)
+
+------------------------------------------------------------
+
+JIKA TIDAK ADA FILE CSV:
+  Sistem otomatis pakai dataset bawaan (160+ review)
+  yang sudah ditanam di dalam app.py
+
+============================================================

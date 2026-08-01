@@ -1,0 +1,1 @@
+{"accuracy": 96.97, "precision": 97.14, "recall": 96.97, "f1": 96.96, "total_data": 163, "train_data": 130, "test_data": 33, "features": 1143, "pos_count": 82, "neg_count": 81, "cm": [[15, 1], [0, 17]], "dataset_source": "Dataset bawaan (163 data)"}

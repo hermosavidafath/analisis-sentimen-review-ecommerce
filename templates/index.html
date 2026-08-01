@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentiShop AI - Analisis Sentimen Review E-Commerce</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-brand">
+            <i class="fas fa-robot"></i>
+            <span>SentiShop<span class="accent">AI</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#predict-section"><i class="fas fa-search"></i> Prediksi</a></li>
+            <li><a href="#metrics-section"><i class="fas fa-chart-bar"></i> Evaluasi</a></li>
+            <li><a href="#about-section"><i class="fas fa-info-circle"></i> Tentang</a></li>
+        </ul>
+        <div class="nav-badge">
+            <span class="badge-dot dot-green"></span> Model Aktif
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="floating-card card1"><i class="fas fa-star"></i> Sentimen Positif</div>
+        <div class="floating-card card2"><i class="fas fa-thumbs-down"></i> Sentimen Negatif</div>
+        <div class="floating-card card3"><i class="fas fa-brain"></i> Naive Bayes NLP</div>
+        <div class="floating-card card4"><i class="fas fa-shopping-bag"></i> E-Commerce AI</div>
+    </div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            Sistem Cerdas<br>
+            <span class="gradient-text">Analisis Sentimen</span><br>
+            Review E-Commerce
+        </h1>
+        
+        <div class="hero-buttons">
+            <a href="#predict-section" class="btn-primary"><i class="fas fa-play"></i> Coba Sekarang</a>
+            <a href="#metrics-section" class="btn-secondary"><i class="fas fa-chart-line"></i> Lihat Evaluasi</a>
+        </div>
+    </div>
+</section>
+
+<!-- PREDICT SECTION -->
+<section class="predict-section" id="predict-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-search-plus"></i> Analisis Sentimen Review</h2>
+            <p class="section-subtitle">Ketik review produk dalam Bahasa Indonesia atau Inggris — AI langsung mendeteksi sentimennya</p>
+        </div>
+        <div class="predict-grid">
+
+            <!-- INPUT -->
+            <div class="input-card">
+                <div class="card-header-custom">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Input Review Produk</h3>
+                </div>
+                <div class="form-group">
+                    <label>Teks Review Pelanggan</label>
+                    <textarea id="reviewInput" placeholder="Contoh: Aplikasi sangat bagus dan mudah digunakan, fitur lengkap, tidak pernah crash..." rows="5"></textarea>
+                    <div class="char-counter"><span id="charCount">0</span>/500 &nbsp;·&nbsp; <kbd>Ctrl+Enter</kbd> untuk analisis</div>
+                </div>
+                <div class="example-reviews">
+                    <p><i class="fas fa-lightbulb"></i> Contoh cepat:</p>
+                    <div class="example-chips">
+                        <button class="chip chip-pos" onclick="setEx('Aplikasi sangat bagus dan mudah digunakan, fitur lengkap, tidak pernah crash sama sekali!')">😊 Positif 1</button>
+                        <button class="chip chip-pos" onclick="setEx('Produk bagus, pengiriman cepat, sesuai deskripsi, sangat puas belanja disini!')">😊 Positif 2</button>
+                        <button class="chip chip-neg" onclick="setEx('Aplikasi sering crash dan tidak bisa dibuka, sangat mengecewakan!')">😞 Negatif 1</button>
+                        <button class="chip chip-neg" onclick="setEx('Barang tidak sesuai foto, kualitas sangat buruk, kecewa banget, rugi beli disini!')">😞 Negatif 2</button>
+                    </div>
+                </div>
+                <button class="btn-analyze" onclick="analyzeReview()">
+                    <i class="fas fa-brain"></i> Analisis Sentimen
+                </button>
+            </div>
+
+            <!-- RESULT -->
+            <div class="result-card" id="resultCard">
+                <div class="result-placeholder" id="resultPlaceholder">
+                    <i class="fas fa-robot placeholder-icon"></i>
+                    <p>Hasil prediksi muncul di sini</p>
+                    <p class="placeholder-sub">Masukkan review lalu klik "Analisis Sentimen"</p>
+                </div>
+                <div class="result-content" id="resultContent" style="display:none">
+                    <div class="result-header" id="resultHeader">
+                        <div class="result-emoji" id="resultEmoji">😊</div>
+                        <div class="result-label-wrap">
+                            <span class="result-label" id="resultLabel">Positif</span>
+                            <span class="result-confidence" id="resultConfidence">98%</span>
+                        </div>
+                    </div>
+                    <p class="result-message" id="resultMessage"></p>
+                    <div class="prob-section">
+                        <h4><i class="fas fa-chart-bar"></i> Probabilitas Sentimen</h4>
+                        <div class="prob-bar-wrap">
+                            <span class="prob-label">😊 Positif</span>
+                            <div class="prob-bar"><div class="prob-fill pos-fill" id="posBar" style="width:0%"></div></div>
+                            <span class="prob-val" id="posVal">0%</span>
+                        </div>
+                        <div class="prob-bar-wrap">
+                            <span class="prob-label">😞 Negatif</span>
+                            <div class="prob-bar"><div class="prob-fill neg-fill" id="negBar" style="width:0%"></div></div>
+                            <span class="prob-val" id="negVal">0%</span>
+                        </div>
+                    </div>
+                    <div class="preprocessing-info">
+                        <h4><i class="fas fa-broom"></i> Hasil Preprocessing NLP</h4>
+                        <div class="preproc-item"><span class="preproc-label">Input Asli:</span><span class="preproc-val" id="origText"></span></div>
+                        <div class="preproc-item"><span class="preproc-label">Setelah Cleaning + Stopword Removal:</span><span class="preproc-val" id="cleanText"></span></div>
+                    </div>
+                    <div class="top-words" id="topWordsSection">
+                        <h4><i class="fas fa-key"></i> Kata Kunci TF-IDF Berpengaruh</h4>
+                        <div class="words-container" id="topWordsList"></div>
+                    </div>
+                </div>
+                <div class="loading-state" id="loadingState" style="display:none">
+                    <div class="spinner"></div>
+                    <p>Model menganalisis...</p>
+                    <div class="loading-steps">
+                        <span class="step" id="ls1">Preprocessing</span><span class="arrow">→</span>
+                        <span class="step" id="ls2">TF-IDF</span><span class="arrow">→</span>
+                        <span class="step" id="ls3">Naive Bayes</span><span class="arrow">→</span>
+                        <span class="step" id="ls4">Hasil</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- METRICS SECTION -->
+<section class="step-section" id="metrics-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Evaluasi Model</h2>
+            <p class="section-subtitle">Performa Naive Bayes pada data test (20% dari total dataset)</p>
+        </div>
+        {% if metrics %}
+        <div class="metrics-grid">
+            <div class="metric-card accuracy-card">
+                <div class="metric-icon"><i class="fas fa-bullseye"></i></div>
+                <div class="metric-value" data-target="{{ metrics.accuracy }}">0%</div>
+                <div class="metric-name">Accuracy</div>
+                <div class="metric-desc">Total prediksi benar</div>
+                <div class="metric-bar"><div class="metric-fill" style="width:{{ metrics.accuracy }}%"></div></div>
+            </div>
+            <div class="metric-card precision-card">
+                <div class="metric-icon"><i class="fas fa-crosshairs"></i></div>
+                <div class="metric-value" data-target="{{ metrics.precision }}">0%</div>
+                <div class="metric-name">Precision</div>
+                <div class="metric-desc">Dari prediksi Positif, berapa yang benar</div>
+                <div class="metric-bar"><div class="metric-fill" style="width:{{ metrics.precision }}%"></div></div>
+            </div>
+            <div class="metric-card recall-card">
+                <div class="metric-icon"><i class="fas fa-redo"></i></div>
+                <div class="metric-value" data-target="{{ metrics.recall }}">0%</div>
+                <div class="metric-name">Recall</div>
+                <div class="metric-desc">Data Positif yang berhasil tertangkap</div>
+                <div class="metric-bar"><div class="metric-fill" style="width:{{ metrics.recall }}%"></div></div>
+            </div>
+            <div class="metric-card f1-card">
+                <div class="metric-icon"><i class="fas fa-balance-scale"></i></div>
+                <div class="metric-value" data-target="{{ metrics.f1 }}">0%</div>
+                <div class="metric-name">F1-Score</div>
+                <div class="metric-desc">Rata-rata harmonis Precision & Recall</div>
+                <div class="metric-bar"><div class="metric-fill" style="width:{{ metrics.f1 }}%"></div></div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="step-section" id="about-section" style="background:#f7f8fc">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> Tentang Sistem</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-broom"></i></div>
+                <h3>Preprocessing NLP</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Data Cleaning (hapus noise, URL, simbol)</li>
+                    <li><i class="fas fa-check"></i> Stopword Removal Bahasa Indonesia</li>
+                    <li><i class="fas fa-check"></i> TF-IDF Vectorization </li>
+                    <li><i class="fas fa-check"></i> Train-Test Split 80:20</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-brain"></i></div>
+                <h3>Algoritma: Naive Bayes</h3>
+                <p>Multinomial Naive Bayes — algoritma klasifikasi probabilistik berbasis Teorema Bayes, sangat efektif untuk klasifikasi teks NLP.</p>
+                <ul>
+                    <li><i class="fas fa-star"></i> Cepat & efisien untuk teks</li>
+                    <li><i class="fas fa-star"></i> Output probabilitas jelas</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <div class="about-icon"><i class="fas fa-tools"></i></div>
+                <h3>Teknologi</h3>
+                <div class="tech-stack">
+                    <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+                    <span class="tech-badge">Flask</span>
+                    <span class="tech-badge">scikit-learn</span>
+                    <span class="tech-badge">TF-IDF</span>
+                    <span class="tech-badge">Naive Bayes</span>
+                    <span class="tech-badge">pandas</span>
+                    <span class="tech-badge">matplotlib</span>
+                    <span class="tech-badge">seaborn</span>
+                    <span class="tech-badge">joblib</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand"><i class="fas fa-robot"></i><span>SentiShop<span class="accent">AI</span></span></div>
+            <p>Sistem Cerdas Analisis Sentimen Review E-Commerce</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const reviewInput = document.getElementById('reviewInput');
+reviewInput.addEventListener('input', () => document.getElementById('charCount').textContent = reviewInput.value.length);
+reviewInput.addEventListener('keydown', e => { if(e.ctrlKey && e.key==='Enter') analyzeReview(); });
+function setEx(t) { reviewInput.value=t; document.getElementById('charCount').textContent=t.length; }
+
+async function analyzeReview() {
+    const review = reviewInput.value.trim();
+    if (!review) { notify('Masukkan teks review terlebih dahulu!','error'); return; }
+    document.getElementById('resultPlaceholder').style.display='none';
+    document.getElementById('resultContent').style.display='none';
+    document.getElementById('loadingState').style.display='flex';
+    const ids=['ls1','ls2','ls3','ls4']; let i=0;
+    const iv=setInterval(()=>{ ids.forEach(id=>document.getElementById(id).classList.remove('active'));
+        if(i<ids.length){document.getElementById(ids[i]).classList.add('active');i++;}else clearInterval(iv);},400);
+    try {
+        const res = await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({review})});
+        const data = await res.json();
+        clearInterval(iv); document.getElementById('loadingState').style.display='none';
+        if(data.error){notify(data.error,'error');document.getElementById('resultPlaceholder').style.display='flex';return;}
+        showResult(data);
+    } catch(e){ clearInterval(iv);document.getElementById('loadingState').style.display='none';
+        document.getElementById('resultPlaceholder').style.display='flex';notify('Gagal terhubung ke server!','error');}
+}
+
+function showResult(d) {
+    document.getElementById('resultEmoji').textContent=d.emoji;
+    document.getElementById('resultLabel').textContent=d.label;
+    document.getElementById('resultConfidence').textContent=d.confidence+'% yakin';
+    document.getElementById('resultMessage').textContent=d.message;
+    document.getElementById('origText').textContent=d.original_text;
+    document.getElementById('cleanText').textContent=d.cleaned_text||'-';
+    document.getElementById('resultHeader').className='result-header result-'+d.color;
+    setTimeout(()=>{
+        document.getElementById('posBar').style.width=d.prob_positif+'%';
+        document.getElementById('negBar').style.width=d.prob_negatif+'%';
+        document.getElementById('posVal').textContent=d.prob_positif+'%';
+        document.getElementById('negVal').textContent=d.prob_negatif+'%';
+    },100);
+    const wl=document.getElementById('topWordsList'); wl.innerHTML='';
+    if(d.top_words&&d.top_words.length){
+        d.top_words.forEach(([w,s])=>wl.innerHTML+=`<div class="word-tag"><span>${w}</span><span class="word-score">${s.toFixed(3)}</span></div>`);
+        document.getElementById('topWordsSection').style.display='block';
+    } else document.getElementById('topWordsSection').style.display='none';
+    const rc=document.getElementById('resultContent'); rc.style.display='block'; rc.classList.add('fade-in');
+}
+
+function notify(msg,type){
+    document.querySelectorAll('.notification').forEach(n=>n.remove());
+    const n=document.createElement('div'); n.className=`notification notification-${type}`;
+    n.innerHTML=`<i class="fas fa-${type==='error'?'exclamation-circle':'check-circle'}"></i> ${msg}`;
+    document.body.appendChild(n); setTimeout(()=>n.classList.add('show'),10);
+    setTimeout(()=>{n.classList.remove('show');setTimeout(()=>n.remove(),300);},4000);
+}
+
+// Counter animasi metrik
+const metricsSec = document.getElementById('metrics-section');
+if(metricsSec){
+    const obs=new IntersectionObserver(entries=>{
+        entries.forEach(e=>{if(e.isIntersecting){
+            document.querySelectorAll('.metric-value[data-target]').forEach(el=>{
+                const target=parseFloat(el.dataset.target); const dur=1500; const start=performance.now();
+                function upd(t){const p=Math.min((t-start)/dur,1);const ease=1-Math.pow(1-p,3);
+                    el.textContent=(target*ease).toFixed(2)+'%'; if(p<1)requestAnimationFrame(upd);}
+                requestAnimationFrame(upd);});
+            obs.disconnect();}});},{threshold:0.3});
+    obs.observe(metricsSec);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault(); const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}));
+</script>
+</body>
+</html>
